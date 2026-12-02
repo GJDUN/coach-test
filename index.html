@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d4d4f">
+<title>Coach test</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Coach tablet test</h1>
+<p>Nothing you record or type leaves this tablet.</p>
+<p id="env" class="out"></p>
+
+<section data-test="1"><h2>1. Home screen</h2>
+<p>Use Firefox's menu to install or add this page. Then open it from its icon.</p>
+<p id="out1" class="out"></p></section>
+
+<section data-test="2"><h2>2. Microphone</h2>
+<button id="rec">Record 5 seconds</button>
+<audio id="play" controls hidden></audio>
+<p id="out2" class="out" role="status"></p></section>
+
+<section data-test="3"><h2>3. Spoken line</h2>
+<label>Voice <select id="voices"></select></label>
+<button id="speak">Speak</button> <button id="tone">Play tone</button>
+<p id="out3" class="out" role="status"></p></section>
+
+<section data-test="4"><h2>4. Keep screen awake</h2>
+<button id="wake">Start 10 minutes</button>
+<p id="out4" class="out" role="status"></p></section>
+
+<section data-test="5"><h2>5. Screen off</h2>
+<p>Press Start, turn the screen off for one minute, turn it on, press Stop.</p>
+<button id="off">Start</button>
+<p id="out5" class="out" role="status"></p></section>
+
+<section data-test="6"><h2>6. Video and back</h2>
+<p>Move the step on, open the link, then come back.</p>
+<button id="step">Next step</button>
+<a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Open YouTube</a>
+<p id="out6" class="out" role="status"></p></section>
+
+<section data-test="7"><h2>7. Saved note</h2>
+<label>Note <input id="note" maxlength="80" autocomplete="off"></label>
+<button id="save">Save</button>
+<p id="out7" class="out" role="status"></p></section>
+
+<section data-test="8"><h2>8. Chat box</h2>
+<div id="chat" role="log"></div>
+<div class="row" id="quick"><button>Yes</button><button>Something shorter</button><button>Not today</button></div>
+<form id="form"><input id="msg" aria-label="Reply" maxlength="200" autocomplete="off"><button>Send</button></form></section>
+
+<section><h2>Results</h2>
+<div id="results"></div>
+<button id="summary">Show summary</button> <button id="clear">Clear test data</button>
+<textarea id="text" readonly hidden rows="12" aria-label="Summary"></textarea></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
